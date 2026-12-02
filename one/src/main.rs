@@ -1,4 +1,5 @@
 use serde::Deserialize;
+use std::collections::HashMap;
 use std::fs;
 
 #[derive(Deserialize)]
@@ -10,8 +11,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let contents = fs::read_to_string("list.json")?;
     let input: Input = serde_json::from_str(&contents)?;
 
+    let mut counts: HashMap<u32, usize> = HashMap::new();
     for id in &input.ids {
-        println!("{}", id)
+        *counts.entry(*id).or_insert(0) += 1;
+    }
+
+    let mut pairs: Vec<(&u32, &usize)> = counts.iter().collect();
+    pairs.sort_unstable_by_key(|&(_, &c)| std::cmp::Reverse(c));
+
+    for (num, count) in pairs.iter().take(3) {
+        println!("{num} -> {count}")
     }
 
     Ok(())
