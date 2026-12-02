@@ -1,10 +1,16 @@
 use serde::Deserialize;
 use std::collections::HashMap;
-use std::fs;
+use std::{fs, u32};
 
 #[derive(Deserialize)]
 struct Input {
     ids: Vec<u32>,
+}
+
+#[derive(Debug)]
+struct PuzzleResult {
+    top3_mult: u32,
+    bottom3_mult: u32,
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -17,19 +23,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let mut pairs: Vec<(&u32, &usize)> = counts.iter().collect();
+    let mut puzzle_result = PuzzleResult {
+        top3_mult: 0,
+        bottom3_mult: 0,
+    };
+
     // part one: highest first
     pairs.sort_unstable_by_key(|&(_, &count)| std::cmp::Reverse(count));
 
-    for (num, count) in pairs.iter().take(3) {
-        println!("{num} -> {count}")
-    }
+    puzzle_result.top3_mult = pairs.iter().take(3).map(|(num, _)| **num).product::<u32>();
 
     // part two: lowest first
     pairs.sort_unstable_by_key(|&(_, &count)| count);
 
-    for (num, count) in pairs.iter().take(3) {
-        println!("{num} -> {count}")
-    }
+    puzzle_result.bottom3_mult = pairs.iter().take(3).map(|(num, _)| **num).product::<u32>();
+
+    print!("{:?}", puzzle_result);
 
     Ok(())
 }
