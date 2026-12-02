@@ -18,14 +18,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let mut pairs: Vec<(&u32, &usize)> = counts.iter().collect();
     // part one: highest first
-    pairs.sort_unstable_by_key(|&(_, &c)| std::cmp::Reverse(c));
+    pairs.sort_unstable_by_key(|&(_, &count)| std::cmp::Reverse(count));
 
     for (num, count) in pairs.iter().take(3) {
         println!("{num} -> {count}")
     }
 
     // part two: lowest first
-    pairs.sort_unstable_by_key(|&(_, &c)| c);
+    pairs.sort_unstable_by_key(|&(_, &count)| count);
 
     for (num, count) in pairs.iter().take(3) {
         println!("{num} -> {count}")
