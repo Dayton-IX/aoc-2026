@@ -28,6 +28,7 @@ fn calculate_longest_possible(waypoint_counts_map: HashMap<char, usize>) -> usiz
     let mut current_position: usize = 0;
     let mut total_cost: usize = 0;
 
+    // reverse the string other than r, that provides the optimal order
     let color_order = iter::once(0).chain((1..pattern.len()).rev());
 
     for next_position in color_order {
